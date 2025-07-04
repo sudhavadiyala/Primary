@@ -18,4 +18,5 @@ public class NotificationController {
     public Notification sendNotification(@RequestBody NotificationRequestDto notificationRequest) {
        return notificationService.sendNotification(notificationRequest.getSender(),notificationRequest.getRecipient());
     }
+
 }

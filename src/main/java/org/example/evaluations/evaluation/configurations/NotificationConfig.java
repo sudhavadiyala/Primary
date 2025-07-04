@@ -4,6 +4,7 @@ import org.example.evaluations.evaluation.models.Content;
 import org.example.evaluations.evaluation.models.ContentType;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
 
 @Configuration
 public class NotificationConfig {
@@ -29,6 +30,15 @@ public class NotificationConfig {
         Content content = new Content();
         content.setContentType(ContentType.HTML);
         content.setMessage("html message");
+        return content;
+    }
+
+    @Bean
+    @Primary
+    public Content getTextContent() {
+        Content content = new Content();
+        content.setContentType(ContentType.TEXT);
+        content.setMessage("text message");
         return content;
     }
 }
